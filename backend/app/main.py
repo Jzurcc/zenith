@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.iam.router import router as iam_router
 
 app = FastAPI(title="Zenith Clinical AI Engine")
 
@@ -12,6 +13,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(iam_router)
 
 
 @app.get("/health")
