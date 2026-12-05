@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" fill="none">
+  <defs>
+    <mask id="zenith-coral-cutout">
+      <rect width="560" height="560" fill="white" />
+      <path
+        d="M0 384 C118 378, 212 302, 280 158 L358 266 L388 242 L472 358 L386 274 L355 300 L280 202 C268 232, 266 266, 278 294 L248 326 L272 382 Q276 392, 268 402 C226 452, 186 502, 176 560 L0 560 Z"
+        fill="black"
+      />
+    </mask>
+  </defs>
+  <g mask="url(#zenith-coral-cutout)" fill="#F97316">
+    <rect x="176" y="0" width="208" height="560" rx="14" />
+    <rect x="0" y="176" width="560" height="208" rx="14" />
+  </g>
+</svg>
