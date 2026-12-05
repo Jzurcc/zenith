@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+    env_file:
+      - .env
+    depends_on:
+      - db
+
+  db:
+    image: postgres:22
+    environment:
+    volumes:
+
+volumes:
