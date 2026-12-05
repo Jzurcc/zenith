@@ -1,15 +1,29 @@
 services:
-  app:
-    build: .
-    ports:
-    env_file:
-      - .env
-    depends_on:
-      - db
-
   db:
-    image: postgres:22
+    image: pgvector/pgvector:pg16
+    container_name: zenith-db
+    restart: unless-stopped
     environment:
+      POSTGRES_USER: zenith
+      POSTGRES_PASSWORD: zenith_dev
+      POSTGRES_DB: zenith
+    ports:
+      - "5432:5432"
     volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U zenith -d zenith" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: zenith-phoenix
+    restart: unless-stopped
+    ports:
+      - "6006:6006"
+      - "4317:4317"
 
 volumes:
+  pg_data:
