@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" fill="none">
+  <defs>
+    <mask id="zenith-cutout">
+      <rect width="560" height="560" fill="white" />
+      <path
+        d="M280 42 Q280 88 326 88 Q280 88 280 134 Q280 88 234 88 Q280 88 280 42 Z"
+        fill="black"
+      />
+      <path
+        d="M0 384
+           C118 380, 214 312, 280 194
+           L354 282
+           L382 260
+           L466 364
+           L380 288
+           L351 314
+           L280 232
+           C282 328, 250 398, 208 456
+           C185 488, 176 520, 176 560
+           L0 560 Z"
+        fill="black"
+      />
+    </mask>
+  </defs>
+  <g mask="url(#zenith-cutout)" fill="#005EFB">
+    <rect x="176" y="0" width="208" height="560" rx="14" />
+    <rect x="0" y="176" width="560" height="208" rx="14" />
+  </g>
+</svg>

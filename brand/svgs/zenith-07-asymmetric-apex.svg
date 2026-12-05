@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <mask id="zenith-v7-mask">
+      <rect width="100" height="100" fill="white" />
+      <!-- Left-shifted apex (45, 36) sweeping into bottom-left negative space -->
+      <polygon points="45,36 12,66 12,88 38,88 45,49 69,68 74,62" fill="black" />
+    </mask>
+  </defs>
+  <g mask="url(#zenith-v7-mask)">
+    <path d="M34 12 H66 V34 H88 V66 H66 V88 H34 V66 H12 V34 H34 Z" fill="currentColor" />
+  </g>
+</svg>

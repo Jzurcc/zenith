@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZENITH — Brand Identity &amp; Logo Archive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #FAFAFA;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .logo-card { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease; }
+    .logo-card:hover { transform: translateY(-4px); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08); }
+  </style>
+</head>
+<body class="min-h-screen px-6 py-12 md:px-12">
+  <div class="mx-auto max-w-6xl space-y-14">
+    <!-- Header -->
+    <header class="flex flex-col gap-6 border-b border-neutral-200 pb-8 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#005EFB]">Brand Identity System</p>
+        <h1 class="mt-2 text-3xl font-semibold tracking-tight text-neutral-900">ZENITH — Official Logo &amp; Evolution Archive</h1>
+        <p class="mt-2 max-w-2xl text-sm text-neutral-500">
+          Final production vector mark alongside the legacy iteration history and early geometric explorations. All marks use true transparent SVG masks.
+        </p>
+      </div>
+
+      <!-- Interactive Controls -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white p-1.5 shadow-sm">
+          <button onclick="setTheme('#005EFB', '#FFFFFF', false)" class="h-6 w-6 rounded-full bg-[#005EFB] ring-2 ring-offset-2 ring-[#005EFB]" title="Official Zenith Blue (#005EFB)"></button>
+          <button onclick="setTheme('#0D9488', '#FFFFFF', false)" class="h-6 w-6 rounded-full bg-[#0D9488]" title="Clinical Teal"></button>
+          <button onclick="setTheme('#0F172A', '#FFFFFF', false)" class="h-6 w-6 rounded-full bg-[#0F172A]" title="Monochrome Ink"></button>
+          <button onclick="setTheme('#FFFFFF', '#0B1120', true)" class="h-6 w-6 rounded-full border border-neutral-300 bg-[#0B1120]" title="Dark Mode"></button>
+        </div>
+        <button id="wordmarkToggle" onclick="toggleWordmark()" class="rounded-full border border-neutral-200 bg-white px-4 py-1.5 text-xs font-medium text-neutral-700 shadow-sm hover:bg-neutral-50">
+          Wordmark: ON
+        </button>
+      </div>
+    </header>
+
+    <!-- Section 1: Official Final Logo Hero -->
+    <section>
+      <div class="mb-4 flex items-center justify-between">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.18em] text-[#005EFB]">01 · Production Mark</span>
+          <h2 class="mt-1 text-xl font-semibold text-neutral-900">Official Final Logo (`zenith-logo.svg`)</h2>
+        </div>
+        <button onclick="downloadFinal()" class="rounded-lg bg-[#005EFB] px-4 py-2 font-mono text-xs font-medium text-white shadow-sm hover:bg-blue-700">
+          Download Final SVG
+        </button>
+      </div>
+      <div id="finalHero" class="grid grid-cols-1 gap-6 md:grid-cols-2"></div>
+    </section>
+
+    <!-- Section 2: Legacy Evolution -->
+    <section>
+      <div class="mb-5">
+        <span class="font-mono text-xs uppercase tracking-[0.18em] text-neutral-400">02 · Legacy Evolution (`brand/legacy/`)</span>
+        <h2 class="mt-1 text-xl font-semibold text-neutral-900">Direct Design Iterations (v1 -> v4)</h2>
+      </div>
+      <div id="legacyGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+
+    <!-- Section 3: Early Explorations -->
+    <section>
+      <div class="mb-5">
+        <span class="font-mono text-xs uppercase tracking-[0.18em] text-neutral-400">03 · Early Concepts (`brand/svgs/`)</span>
+        <h2 class="mt-1 text-xl font-semibold text-neutral-900">Initial Geometric &amp; Asymmetric Explorations</h2>
+      </div>
+      <div id="earlyGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+  </div>
+
+  <script>
+    const FINAL_LOGO = {
+      file: "zenith-logo.svg",
+      name: "Zenith Official Mark",
+      rationale: "Balanced alpine peak (y=158) with sweeping curved left slope, natural right ridge, organic cliff-face notch with subtle ridge curve, and refined rx=14 rounded cross corners.",
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" fill="none">
+        <defs><mask id="final-cutout"><rect width="560" height="560" fill="white"/><path d="M0 384 C118 378, 212 302, 280 158 L358 266 L388 242 L472 358 L386 274 L355 300 L280 202 C268 232, 266 266, 278 294 L248 326 L272 382 Q276 392, 268 402 C226 452, 186 502, 176 560 L0 560 Z" fill="black"/></mask></defs>
+        <g mask="url(#final-cutout)" fill="currentColor"><rect x="176" y="0" width="208" height="560" rx="14"/><rect x="0" y="176" width="560" height="208" rx="14"/></g>
+      </svg>`
+    };
+
+    const LEGACY_VERSIONS = [
+      {
+        id: "v1",
+        file: "zenith-v1-traced-original.svg",
+        name: "Traced Original",
+        tag: "Sharp Cross",
+        rationale: "Single-path exact vector trace of the original sharp cross and zigzag ridge.",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 562 562" fill="none"><path d="M160 0 H402 V160 H562 V404 H402 V562 H160 C169 514, 205 456, 250 400 Q257 391, 253 383 L229 332 L254 304 C254 276, 250 256, 252 234 L335 324 L354 305 L420 369 L355 268 L329 286 L252 204 Q250 201, 247 204 L0 404 V160 H160 Z" fill="currentColor"/></svg>`
+      },
+      {
+        id: "v2",
+        file: "zenith-v2-star-summit.svg",
+        name: "Star Summit",
+        tag: "4-Point Star",
+        rationale: "Symmetrical 4-point star centered in the top square above a sweeping y=194 peak.",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" fill="none"><defs><mask id="leg2"><rect width="560" height="560" fill="white"/><path d="M280 42 Q280 88 326 88 Q280 88 280 134 Q280 88 234 88 Q280 88 280 42 Z" fill="black"/><path d="M0 384 C118 380, 214 312, 280 194 L354 282 L382 260 L466 364 L380 288 L351 314 L280 232 C282 328, 250 398, 208 456 C185 488, 176 520, 176 560 L0 560 Z" fill="black"/></mask></defs><g mask="url(#leg2)" fill="currentColor"><rect x="176" y="0" width="208" height="560" rx="14"/><rect x="0" y="176" width="560" height="208" rx="14"/></g></svg>`
+      },
+      {
+        id: "v3",
+        file: "zenith-v3-steep-peak.svg",
+        name: "Steep Peak",
+        tag: "y=118 Apex",
+        rationale: "Star removed with an ultra-tall y=118 peak soaring deep into the top cross arm.",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" fill="none"><defs><mask id="leg3"><rect width="560" height="560" fill="white"/><path d="M0 384 C118 378, 212 290, 280 118 L354 246 L384 220 L470 356 L382 254 L351 282 L280 168 C282 292, 248 386, 206 452 C184 486, 176 520, 176 560 L0 560 Z" fill="black"/></mask></defs><g mask="url(#leg3)" fill="currentColor"><rect x="176" y="0" width="208" height="560" rx="14"/><rect x="0" y="176" width="560" height="208" rx="14"/></g></svg>`
+      },
+      {
+        id: "v4",
+        file: "zenith-v4-smooth-balanced.svg",
+        name: "Smooth Balanced",
+        tag: "Pre-Notch",
+        rationale: "Balanced y=158 apex with a continuous smooth inner slope before restoring the cliff notch.",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" fill="none"><defs><mask id="leg4"><rect width="560" height="560" fill="white"/><path d="M0 384 C118 378, 212 302, 280 158 L358 266 L388 242 L472 358 L386 274 L355 300 L280 202 C282 310, 249 392, 207 454 C184 487, 176 520, 176 560 L0 560 Z" fill="black"/></mask></defs><g mask="url(#leg4)" fill="currentColor"><rect x="176" y="0" width="208" height="560" rx="14"/><rect x="0" y="176" width="560" height="208" rx="14"/></g></svg>`
+      }
+    ];
+
+    const EARLY_CONCEPTS = [
+      { id: "01", file: "zenith-01-pure-apex.svg", name: "Pure Apex", tag: "Swiss Monolith", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><defs><mask id="m1"><rect width="100" height="100" fill="white"/><polygon points="50,38 22,88 78,88" fill="black"/></mask></defs><g mask="url(#m1)"><path d="M34 12 H66 V34 H88 V66 H66 V88 H34 V66 H12 V34 H34 Z" fill="currentColor"/></g><polygon points="50,48 39,88 66,88" fill="currentColor"/></svg>` },
+      { id: "02", file: "zenith-02-chevron-peak.svg", name: "Chevron Peak", tag: "Architectural", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><defs><mask id="m2"><rect width="100" height="100" fill="white"/><path d="M10 74 L50 34 L90 74 L78 74 L50 46 L22 74 Z" fill="black"/></mask></defs><g mask="url(#m2)"><path d="M34 12 H66 V34 H88 V66 H66 V88 H34 V66 H12 V34 H34 Z" fill="currentColor"/></g></svg>` },
+      { id: "03", file: "zenith-03-sculpted-zenith.svg", name: "Sculpted Zenith", tag: "Centered", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><defs><mask id="m3"><rect width="100" height="100" fill="white"/><polygon points="50,35 12,72 12,88 44,88 50,58 68,74 75,66" fill="black"/></mask></defs><g mask="url(#m3)"><path d="M34 12 H66 V34 H88 V66 H66 V88 H34 V66 H12 V34 H34 Z" fill="currentColor"/></g></svg>` },
+      { id: "04", file: "zenith-04-celestial-summit.svg", name: "Celestial Summit", tag: "Dot Apex", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><defs><mask id="m4"><rect width="100" height="100" fill="white"/><polygon points="50,42 26,88 74,88" fill="black"/><circle cx="50" cy="27" r="4.5" fill="black"/></mask></defs><g mask="url(#m4)"><rect x="34" y="12" width="32" height="76" rx="6" fill="currentColor"/><rect x="12" y="34" width="76" height="32" rx="6" fill="currentColor"/></g><polygon points="50,53 38,88 62,88" fill="currentColor"/></svg>` },
+      { id: "05", file: "zenith-05-pulse-summit.svg", name: "Pulse Summit", tag: "Vitals", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><defs><mask id="m5"><rect width="100" height="100" fill="white"/><path d="M12 58 H33 L50 34 L67 58 H88 V66 H63 L50 47 L37 66 H12 Z" fill="black"/></mask></defs><g mask="url(#m5)"><path d="M34 12 H66 V34 H88 V66 H66 V88 H34 V66 H12 V34 H34 Z" fill="currentColor"/></g></svg>` },
+      { id: "06", file: "zenith-06-layered-peak.svg", name: "Layered Peak", tag: "Stencil", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><defs><mask id="m6"><rect width="100" height="100" fill="white"/><polygon points="50,34 14,70 26,70 50,46 74,70 86,70" fill="black"/><polygon points="50,54 36,70 43,70 50,62 57,70 64,70" fill="black"/></mask></defs><g mask="url(#m6)"><path d="M34 12 H66 V34 H88 V66 H66 V88 H34 V66 H12 V34 H34 Z" fill="currentColor"/></g></svg>` },
+      { id: "07", file: "zenith-07-asymmetric-apex.svg", name: "Asymmetric Apex", tag: "Left-Shift", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><defs><mask id="m7"><rect width="100" height="100" fill="white"/><polygon points="45,36 12,66 12,88 38,88 45,49 69,68 74,62" fill="black"/></mask></defs><g mask="url(#m7)"><path d="M34 12 H66 V34 H88 V66 H66 V88 H34 V66 H12 V34 H34 Z" fill="currentColor"/></g></svg>` },
+      { id: "08", file: "zenith-08-asymmetric-ridge.svg", name: "Asymmetric Ridge", tag: "Twin Peak", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><defs><mask id="m8"><rect width="100" height="100" fill="white"/><polygon points="44,34 12,66 12,88 36,88 44,48 56,58 63,50 76,62 80,58 63,43 56,51" fill="black"/></mask></defs><g mask="url(#m8)"><path d="M34 12 H66 V34 H88 V66 H66 V88 H34 V66 H12 V34 H34 Z" fill="currentColor"/></g></svg>` }
+    ];
+
+    let state = { color: "#005EFB", bg: "#FFFFFF", dark: false, showWordmark: true };
+
+    function setTheme(color, bg, dark) {
+      state.color = color;
+      state.bg = bg;
+      state.dark = dark;
+      render();
+    }
+
+    function toggleWordmark() {
+      state.showWordmark = !state.showWordmark;
+      document.getElementById("wordmarkToggle").textContent = `Wordmark: ${state.showWordmark ? "ON" : "OFF"}`;
+      render();
+    }
+
+    function downloadSvg(file, svg) {
+      const colored = svg.replaceAll("currentColor", state.color);
+      const blob = new Blob([colored], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = file;
+      a.click();
+    }
+
+    function downloadFinal() {
+      downloadSvg(FINAL_LOGO.file, FINAL_LOGO.svg);
+    }
+
+    function renderCard(v, compact = false) {
+      return `
+        <div class="logo-card flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+          <div class="flex ${compact ? 'h-44' : 'h-52'} flex-col items-center justify-center gap-2 p-6 transition-colors" style="background:${state.bg}; color:${state.color}">
+            <div class="${compact ? 'h-24 w-24' : 'h-28 w-28'}">${v.svg}</div>
+            ${state.showWordmark && !compact ? `<span class="text-sm font-bold tracking-[0.28em] pl-[0.28em]">ZENITH</span>` : ""}
+          </div>
+          <div class="flex flex-1 flex-col justify-between border-t border-neutral-100 p-4">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase text-neutral-400">${v.id}</span>
+                <span class="rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] font-medium text-neutral-600">${v.tag}</span>
+              </div>
+              <h3 class="mt-1.5 text-sm font-semibold text-neutral-900">${v.name}</h3>
+              ${v.rationale ? `<p class="mt-1 text-xs leading-relaxed text-neutral-500">${v.rationale}</p>` : ""}
+            </div>
+            <div class="mt-4 flex items-center justify-between border-t border-neutral-100 pt-3">
+              <div class="flex items-center gap-2" style="color:${state.dark ? '#111827' : state.color}">
+                <div class="h-5 w-5">${v.svg}</div>
+                <div class="h-3.5 w-3.5">${v.svg}</div>
+              </div>
+              <button onclick='downloadSvg(${JSON.stringify(v.file)}, ${JSON.stringify(v.svg)})'
+                class="rounded-md bg-neutral-900 px-2.5 py-1 font-mono text-[10px] text-white hover:bg-neutral-700">
+                SVG
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const heroAccent = state.dark ? "#005EFB" : state.color;
+      document.getElementById("finalHero").innerHTML = `
+        <div class="flex flex-col items-center justify-center gap-6 rounded-2xl border border-neutral-200 bg-white p-10 shadow-sm">
+          <div class="flex flex-col items-center gap-4" style="color:${heroAccent}">
+            <div class="h-44 w-44">${FINAL_LOGO.svg}</div>
+            ${state.showWordmark ? `<span class="text-2xl font-bold tracking-[0.28em] pl-[0.28em] text-neutral-900">ZENITH</span>` : ""}
+          </div>
+          <div class="flex items-center gap-4 border-t border-neutral-100 pt-4 text-xs text-neutral-400" style="color:${heroAccent}">
+            <div class="h-9 w-9">${FINAL_LOGO.svg}</div>
+            <div class="h-6 w-6">${FINAL_LOGO.svg}</div>
+            <div class="h-4 w-4">${FINAL_LOGO.svg}</div>
+            <span class="font-mono text-[11px] text-neutral-400">36px · 24px · 16px</span>
+          </div>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-6 rounded-2xl bg-[#0B1120] p-10 shadow-sm">
+          <div class="flex flex-col items-center gap-4" style="color:#005EFB">
+            <div class="h-44 w-44">${FINAL_LOGO.svg}</div>
+            ${state.showWordmark ? `<span class="text-2xl font-bold tracking-[0.28em] pl-[0.28em] text-white">ZENITH</span>` : ""}
+          </div>
+          <p class="max-w-sm text-center text-xs leading-relaxed text-slate-400">${FINAL_LOGO.rationale}</p>
+        </div>
+      `;
+      document.getElementById("legacyGrid").innerHTML = LEGACY_VERSIONS.map((v) => renderCard(v, false)).join("");
+      document.getElementById("earlyGrid").innerHTML = EARLY_CONCEPTS.map((v) => renderCard(v, true)).join("");
+    }
+
+    render();
+  </script>
+</body>
+</html>
