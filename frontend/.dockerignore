@@ -1,0 +1,14 @@
+# Environment & Secrets
+.env
+.env.*
+
+# Node / Vite / Playwright
+node_modules/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# OS junk
+.DS_Store
+Thumbs.db

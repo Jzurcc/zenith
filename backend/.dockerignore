@@ -1,0 +1,18 @@
+# Environment & Secrets
+.env
+.env.*
+
+# Python
+.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Tests, uploads & OS junk
+tests/
+uploads/
+.DS_Store
+Thumbs.db

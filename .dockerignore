@@ -1,0 +1,34 @@
+# Git & Editor/Agent metadata
+.git
+.gitignore
+.github
+.vscode
+.gemini/
+.impeccable/
+docs/
+*.md
+
+# Environment & Secrets
+.env
+.env.*
+
+# Python
+.venv
+**/__pycache__
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend / Node / Playwright
+node_modules
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Local uploads & OS junk
+uploads/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Frontend / Node / Playwright
+node_modules/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Local uploads & OS junk
+uploads/
+.DS_Store
+Thumbs.db
+
+# Agent & Tooling
+.gemini/
+.impeccable/
