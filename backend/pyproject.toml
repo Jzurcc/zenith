@@ -1,6 +1,7 @@
 [tool.ruff]
 line-length = 100
 src = ["."]
+extend-exclude = ["alembic/versions"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
