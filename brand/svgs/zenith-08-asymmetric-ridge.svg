@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <mask id="zenith-v8-mask">
+      <rect width="100" height="100" fill="white" />
+      <!-- Primary left-shifted peak (44, 34) + sleek secondary peak (63, 47) with bottom-left negative space -->
+      <polygon points="44,34 12,66 12,88 36,88 44,48 56,58 63,50 76,62 80,58 63,43 56,51" fill="black" />
+    </mask>
+  </defs>
+  <g mask="url(#zenith-v8-mask)">
+    <path d="M34 12 H66 V34 H88 V66 H66 V88 H34 V66 H12 V34 H34 Z" fill="currentColor" />
+  </g>
+</svg>

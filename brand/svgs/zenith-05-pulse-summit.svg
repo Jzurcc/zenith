@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <mask id="zenith-v5-mask">
+      <rect width="100" height="100" fill="white" />
+      <!-- Centered peak fused with clean clinical horizon/pulse line -->
+      <path d="M12 58 H33 L50 34 L67 58 H88 V66 H63 L50 47 L37 66 H12 Z" fill="black" />
+    </mask>
+  </defs>
+  <g mask="url(#zenith-v5-mask)">
+    <path d="M34 12 H66 V34 H88 V66 H66 V88 H34 V66 H12 V34 H34 Z" fill="currentColor" />
+  </g>
+</svg>
