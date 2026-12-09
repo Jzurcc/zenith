@@ -1,14 +1,8 @@
-import {
-  CheckCircle,
-  Eye,
-  EyeSlash,
-  Flask,
-  WarningCircle,
-  WarningDiamond,
-} from '@phosphor-icons/react'
+import { Eye, EyeSlash, Flask, WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 
+import mountainsImg from '../../assets/mountains.png'
 import { ZenithLogo } from '../../components/brand/ZenithLogo'
 import type { PractitionerRole } from './types'
 import { useCurrentUser, useDemoLogin } from './useAuth'
@@ -39,30 +33,21 @@ const BETA_TEST_ACCOUNTS: {
   },
 ]
 
-const SAMPLE_MEDICATIONS = [
+const CLINICAL_WORKFLOW_STEPS = [
   {
-    medication: 'Lisinopril 10 mg tablet',
-    sig: '1 tablet by mouth daily',
-    source: 'Page 2',
-    status: 'Verified',
-    detail: null,
-    tone: 'verified' as const,
+    title: 'Ingest incoming records',
+    detail: 'Discharge summaries, referral notes, and outside labs parsed into structured entries.',
+    dotClass: 'bg-[var(--color-teal-bright)]',
   },
   {
-    medication: 'Atorvastatin 20 mg tablet',
-    sig: '1 tablet by mouth nightly',
-    source: 'Page 2',
-    status: 'Verified',
-    detail: null,
-    tone: 'verified' as const,
+    title: 'Flag drug–allergy conflicts',
+    detail: 'Cross-reactive prescriptions are held automatically before entering the active chart.',
+    dotClass: 'bg-[var(--color-coral)]',
   },
   {
-    medication: 'Amoxicillin-clavulanate 875 mg',
-    sig: '1 tablet every 12 hours',
-    source: 'Page 4',
-    status: 'Allergy hold',
-    detail: 'Penicillin cross-reactivity',
-    tone: 'held' as const,
+    title: 'Clinician co-signature',
+    detail: 'Every diagnosis and medication stays tied to its exact source page for rapid sign-off.',
+    dotClass: 'bg-[var(--color-teal)]',
   },
 ]
 
@@ -118,146 +103,195 @@ export const LoginPage = () => {
     : formNotice
 
   return (
-    <div className="min-h-[100dvh] bg-[var(--color-canvas)] text-[var(--color-ink)]">
-      {/* Top Workstation Header */}
-      <header className="border-b border-[var(--color-border)] bg-[var(--color-canvas)]">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2.5">
-            <ZenithLogo className="h-7 w-7 shrink-0" title="Zenith mark" />
-            <span className="text-[1.1875rem] font-semibold tracking-[-0.02em] text-[var(--color-ink)]">
-              Zenith
-            </span>
-          </div>
-          <span className="hidden text-[var(--text-xs)] text-[var(--color-ink-muted)] sm:inline">
-            Clinical Chart &amp; Medication Safety
+    <div className="grid min-h-[100dvh] bg-[var(--color-canvas)] text-[var(--color-ink)] lg:grid-cols-12">
+      {/* Left Brand Stage — Deep Clinical Navy Anchor */}
+      <aside className="relative hidden overflow-hidden bg-[var(--color-rail)] text-[var(--color-rail-ink)] lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-14">
+        {/* Cutout Mountain Peak Backdrop */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+          <img
+            src={mountainsImg}
+            alt=""
+            className="animate-peak-settle absolute bottom-0 left-1/2 w-[112%] max-w-none -translate-x-1/2 object-contain object-bottom opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F2537] via-[#0F2537]/45 to-transparent" />
+        </div>
+
+        {/* Top Naked Brand Lockup */}
+        <div className="relative z-10 flex items-center gap-3">
+          <ZenithLogo className="h-8 w-8 shrink-0" title="Zenith mark" />
+          <span className="text-[1.375rem] font-semibold tracking-[-0.025em] text-white">
+            Zenith
           </span>
         </div>
-      </header>
 
-      {/* Main Centered-Asymmetric Workstation */}
-      <main className="mx-auto grid max-w-7xl items-start gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-8 lg:py-16">
-        {/* Primary Clinician Sign-In Sheet */}
-        <section
-          id="clinician-signin-sheet"
-          aria-labelledby="signin-heading"
-          className="mx-auto w-full max-w-[27.5rem] lg:col-span-5 lg:mx-0"
-        >
-          <div className="sheet-interactive overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-sheet)]">
-            <div className="p-6 sm:p-7">
-              <h1
-                id="signin-heading"
-                className="text-[var(--text-2xl)] font-semibold leading-tight text-[var(--color-ink)]"
+        {/* Center Clinical Thesis & Vertical Safety Track */}
+        <div className="relative z-10 my-auto max-w-md py-12">
+          <h2 className="text-[2rem] font-semibold leading-[1.15] tracking-[-0.025em] text-white">
+            Every incoming chart, safety-checked before sign-off.
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-[var(--color-rail-muted)]">
+            A calm clinical workbench built for physicians, triage nurses, and compliance teams
+            verifying patient records in real time.
+          </p>
+
+          <ol className="relative mt-10 space-y-6 before:absolute before:top-2 before:bottom-2 before:left-[5px] before:w-px before:bg-[var(--color-rail-border)]">
+            {CLINICAL_WORKFLOW_STEPS.map((step, index) => (
+              <li
+                key={step.title}
+                style={{ animationDelay: `${90 + index * 90}ms` }}
+                className="animate-rise relative pl-7"
               >
-                Sign in to Zenith
-              </h1>
-              <p className="mt-2 text-[var(--text-sm)] leading-relaxed text-[var(--color-ink-secondary)]">
-                Enter your clinical workstation credentials to review patient charts and incoming
-                records.
-              </p>
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-1.5 left-0 h-[11px] w-[11px] rounded-full ring-4 ring-[var(--color-rail)] ${step.dotClass} ${
+                    index === 1 ? 'animate-safety-pulse' : ''
+                  }`}
+                />
+                <div className="text-sm font-semibold text-white">{step.title}</div>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--color-rail-muted)]">
+                  {step.detail}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
 
-              {activeError && (
-                <div
-                  role="alert"
-                  className="sheet-interactive mt-5 flex items-start gap-2.5 rounded-[var(--radius-md)] border border-[var(--color-danger-border)] bg-[var(--color-danger-tint)] px-3.5 py-3 text-[var(--text-sm)] text-[var(--color-danger)]"
+        {/* Quiet Brand Footer */}
+        <div className="relative z-10 flex items-center justify-between border-t border-[var(--color-rail-border)] pt-5 text-xs text-[var(--color-rail-muted)]">
+          <span>Zenith Clinical Workspace</span>
+          <span>Medication Safety &amp; Chart Review</span>
+        </div>
+      </aside>
+
+      {/* Right Sign-In Surface — Warm Alabaster Daylight Canvas */}
+      <div className="flex flex-col lg:col-span-7">
+        {/* Compact Mobile Brand Header (<1024px only) */}
+        <header className="flex items-center justify-between bg-[var(--color-rail)] px-5 py-3.5 text-white lg:hidden">
+          <div className="flex items-center gap-2.5">
+            <ZenithLogo className="h-6 w-6 shrink-0" title="Zenith mark" />
+            <span className="text-[1.125rem] font-semibold tracking-[-0.02em]">Zenith</span>
+          </div>
+          <span className="text-xs text-[var(--color-rail-muted)]">Clinical Workspace</span>
+        </header>
+
+        <main className="mx-auto flex w-full max-w-[26rem] flex-1 flex-col justify-center px-5 py-10 sm:px-6 lg:py-16">
+          <section
+            id="clinician-signin-sheet"
+            aria-labelledby="signin-heading"
+            className="animate-rise"
+          >
+            <h1
+              id="signin-heading"
+              className="text-2xl font-semibold leading-tight tracking-[-0.025em] text-[var(--color-ink)]"
+            >
+              Sign in to Zenith
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+              Enter your clinical workstation credentials to open active patient charts.
+            </p>
+
+            {activeError && (
+              <div
+                role="alert"
+                className="animate-alert-in sheet-interactive mt-5 flex items-start gap-2.5 rounded-[var(--radius-md)] border border-[var(--color-danger-border)] bg-[var(--color-danger-tint)] px-3.5 py-3 text-sm text-[var(--color-danger)]"
+              >
+                <WarningCircle size={18} weight="regular" className="mt-0.5 shrink-0" />
+                <span className="leading-snug">{activeError}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleCredentialSubmit} className="mt-7 space-y-4" noValidate>
+              <div>
+                <label
+                  htmlFor="work-email"
+                  className="block text-sm font-medium text-[var(--color-ink)]"
                 >
-                  <WarningCircle size={18} weight="regular" className="mt-0.5 shrink-0" />
-                  <span className="leading-snug">{activeError}</span>
-                </div>
-              )}
+                  Work email
+                </label>
+                <input
+                  id="work-email"
+                  name="email"
+                  type="email"
+                  autoComplete="username"
+                  required
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value)
+                    if (formNotice) setFormNotice(null)
+                  }}
+                  placeholder="name@hospital.org"
+                  disabled={demoLogin.isPending}
+                  className="sheet-interactive mt-1.5 block h-11 w-full rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 text-sm text-[var(--color-ink)] shadow-[var(--shadow-control)] placeholder:text-[var(--color-ink-muted)] hover:border-[var(--color-ink-secondary)] focus:border-[var(--color-teal)] focus:outline-none disabled:cursor-not-allowed disabled:bg-[var(--color-surface-subtle)] disabled:opacity-70"
+                />
+              </div>
 
-              <form onSubmit={handleCredentialSubmit} className="mt-6 space-y-4" noValidate>
-                <div>
+              <div>
+                <div className="flex items-center justify-between gap-2">
                   <label
-                    htmlFor="work-email"
-                    className="block text-[var(--text-sm)] font-medium text-[var(--color-ink)]"
+                    htmlFor="work-password"
+                    className="block text-sm font-medium text-[var(--color-ink)]"
                   >
-                    Work email
+                    Password
                   </label>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFormNotice(
+                        'Password resets are managed by your hospital IT administrator. For evaluation, select a beta test account below.',
+                      )
+                    }
+                    className="cursor-pointer text-xs font-medium text-[var(--color-teal)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-teal-hover)] hover:underline"
+                  >
+                    Trouble signing in?
+                  </button>
+                </div>
+
+                <div className="relative mt-1.5">
                   <input
-                    id="work-email"
-                    name="email"
-                    type="email"
-                    autoComplete="username"
+                    id="work-password"
+                    name="password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
                     required
-                    value={email}
+                    value={password}
                     onChange={(e) => {
-                      setEmail(e.target.value)
+                      setPassword(e.target.value)
                       if (formNotice) setFormNotice(null)
                     }}
-                    placeholder="name@hospital.org"
+                    placeholder="Enter your password"
                     disabled={demoLogin.isPending}
-                    className="sheet-interactive mt-1.5 block h-10 w-full rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3 text-[var(--text-sm)] text-[var(--color-ink)] shadow-[var(--shadow-control)] placeholder:text-[var(--color-ink-muted)] hover:border-[var(--color-ink-secondary)] focus:border-[var(--color-teal)] focus:outline-none disabled:cursor-not-allowed disabled:bg-[var(--color-surface-subtle)] disabled:opacity-70"
+                    className="sheet-interactive block h-11 w-full rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] pr-10 pl-3.5 text-sm text-[var(--color-ink)] shadow-[var(--shadow-control)] placeholder:text-[var(--color-ink-muted)] hover:border-[var(--color-ink-secondary)] focus:border-[var(--color-teal)] focus:outline-none disabled:cursor-not-allowed disabled:bg-[var(--color-surface-subtle)] disabled:opacity-70"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    disabled={demoLogin.isPending}
+                    className="absolute inset-y-0 right-0 flex w-10 cursor-pointer items-center justify-center text-[var(--color-ink-muted)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-ink)] disabled:opacity-50"
+                  >
+                    {showPassword ? <EyeSlash size={17} /> : <Eye size={17} />}
+                  </button>
                 </div>
+              </div>
 
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <label
-                      htmlFor="work-password"
-                      className="block text-[var(--text-sm)] font-medium text-[var(--color-ink)]"
-                    >
-                      Password
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setFormNotice(
-                          'Password resets are managed by your hospital IT administrator. For evaluation, select a beta test account below.',
-                        )
-                      }
-                      className="text-[var(--text-xs)] font-medium text-[var(--color-teal)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-teal-hover)] hover:underline"
-                    >
-                      Trouble signing in?
-                    </button>
-                  </div>
+              <button
+                id="primary-signin-button"
+                type="submit"
+                disabled={demoLogin.isPending}
+                className="mt-2 inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-teal)] px-4 text-sm font-semibold text-white shadow-[var(--shadow-control)] transition-all duration-[var(--duration-fast)] hover:bg-[var(--color-teal-hover)] active:scale-[0.99] active:bg-[var(--color-teal-active)] disabled:cursor-not-allowed disabled:opacity-65"
+              >
+                {demoLogin.isPending && pendingRole === null ? 'Signing in…' : 'Sign in'}
+              </button>
+            </form>
 
-                  <div className="relative mt-1.5">
-                    <input
-                      id="work-password"
-                      name="password"
-                      type={showPassword ? 'text' : 'password'}
-                      autoComplete="current-password"
-                      required
-                      value={password}
-                      onChange={(e) => {
-                        setPassword(e.target.value)
-                        if (formNotice) setFormNotice(null)
-                      }}
-                      placeholder="Enter your password"
-                      disabled={demoLogin.isPending}
-                      className="sheet-interactive block h-10 w-full rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] pr-10 pl-3 text-[var(--text-sm)] text-[var(--color-ink)] shadow-[var(--shadow-control)] placeholder:text-[var(--color-ink-muted)] hover:border-[var(--color-ink-secondary)] focus:border-[var(--color-teal)] focus:outline-none disabled:cursor-not-allowed disabled:bg-[var(--color-surface-subtle)] disabled:opacity-70"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword((prev) => !prev)}
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      disabled={demoLogin.isPending}
-                      className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-[var(--color-ink-muted)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-ink)] disabled:opacity-50"
-                    >
-                      {showPassword ? <EyeSlash size={17} /> : <Eye size={17} />}
-                    </button>
-                  </div>
-                </div>
-
-                <button
-                  id="primary-signin-button"
-                  type="submit"
-                  disabled={demoLogin.isPending}
-                  className="mt-2 inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-teal)] px-4 text-[var(--text-sm)] font-semibold text-white shadow-[var(--shadow-control)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--color-teal-hover)] active:bg-[var(--color-teal-active)] disabled:cursor-not-allowed disabled:opacity-65"
-                >
-                  {demoLogin.isPending && pendingRole === null ? 'Signing in…' : 'Sign in'}
-                </button>
-              </form>
-            </div>
-
-            {/* Secondary Recessed Beta Test Accounts Bar (single label, single-row presets) */}
-            <div className="border-t border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-5 py-3.5 sm:px-6">
-              <div className="flex items-center gap-1.5 text-[var(--text-xs)] font-medium text-[var(--color-ink-secondary)]">
+            {/* Secondary Recessed Beta Test Accounts Bar */}
+            <div className="mt-8 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-4">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--color-ink-secondary)]">
                 <Flask size={14} weight="regular" className="shrink-0 text-[var(--color-coral)]" />
                 <span>Beta test accounts</span>
               </div>
 
-              <div className="mt-2.5 grid grid-cols-3 gap-1.5">
+              <div className="mt-2.5 grid grid-cols-3 gap-2">
                 {BETA_TEST_ACCOUNTS.map((account) => {
                   const isBusy = demoLogin.isPending && pendingRole === account.role
                   return (
@@ -267,7 +301,7 @@ export const LoginPage = () => {
                       title={account.summary}
                       disabled={demoLogin.isPending}
                       onClick={() => signInWithRole(account.role)}
-                      className="inline-flex h-8 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-1.5 text-[0.71875rem] font-medium whitespace-nowrap text-[var(--color-ink)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-teal)] hover:bg-[var(--color-teal-tint)] hover:text-[var(--color-teal-ink)] active:bg-[var(--color-surface-hover)] disabled:cursor-not-allowed disabled:opacity-60 sm:px-2 sm:text-[var(--text-xs)]"
+                      className="inline-flex h-8 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-2 text-xs font-medium whitespace-nowrap text-[var(--color-ink)] transition-all duration-[var(--duration-fast)] hover:border-[var(--color-coral)] hover:bg-[var(--color-coral-tint)] hover:text-[var(--color-coral-ink)] active:scale-[0.98] active:bg-[var(--color-surface-hover)] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {isBusy ? 'Opening…' : account.label}
                     </button>
@@ -275,108 +309,13 @@ export const LoginPage = () => {
                 })}
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* Right Column: Quiet Clinical Medication & Allergy Reconciliation Sheet */}
-        <section
-          aria-labelledby="reconciliation-preview-heading"
-          className="mx-auto w-full max-w-[27.5rem] lg:col-span-7 lg:max-w-none"
-        >
-          <div className="sheet-interactive overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]">
-            {/* Patient Chart Strip */}
-            <div className="flex flex-col gap-3 border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-5 py-3.5 sm:flex-row sm:items-start sm:justify-between">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2
-                    id="reconciliation-preview-heading"
-                    className="text-[var(--text-base)] font-semibold text-[var(--color-ink)]"
-                  >
-                    Discharge medication review
-                  </h2>
-                  <span className="rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-2 py-0.5 text-[0.6875rem] font-medium whitespace-nowrap text-[var(--color-ink-muted)]">
-                    Sample chart (synthetic)
-                  </span>
-                </div>
-                <p className="mt-1 text-[var(--text-xs)] text-[var(--color-ink-secondary)] tabular-nums">
-                  Arthur Pendelton · DOB 1954-08-14 · MRN 408-912 · St. Jude Discharge PDF
-                </p>
-              </div>
-
-              <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--color-coral-border)] bg-[var(--color-coral-tint)] px-2.5 py-1 text-[var(--text-xs)] font-semibold whitespace-nowrap text-[var(--color-coral)]">
-                <WarningDiamond size={14} weight="fill" className="shrink-0" />
-                <span>Allergy: Penicillin (Anaphylaxis)</span>
-              </span>
-            </div>
-
-            {/* Ruled Formulary Verification Table */}
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-[var(--text-sm)]">
-                <thead>
-                  <tr className="border-b border-[var(--color-border)] text-[var(--text-xs)] font-medium text-[var(--color-ink-muted)]">
-                    <th scope="col" className="py-2.5 pr-3 pl-5 font-medium">
-                      Extracted medication
-                    </th>
-                    <th scope="col" className="hidden px-3 py-2.5 font-medium sm:table-cell">
-                      Directions
-                    </th>
-                    <th scope="col" className="hidden px-3 py-2.5 font-medium sm:table-cell">
-                      Citation
-                    </th>
-                    <th scope="col" className="py-2.5 pr-5 pl-3 text-right font-medium">
-                      Safety check
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--color-border)]">
-                  {SAMPLE_MEDICATIONS.map((row) => (
-                    <tr key={row.medication} className="align-middle">
-                      <td className="py-3 pr-3 pl-5 font-medium text-[var(--color-ink)]">
-                        <div>{row.medication}</div>
-                        <div className="mt-0.5 text-[var(--text-xs)] font-normal text-[var(--color-ink-muted)] tabular-nums sm:hidden">
-                          {row.sig} · {row.source}
-                        </div>
-                      </td>
-                      <td className="hidden px-3 py-3 text-[var(--color-ink-secondary)] sm:table-cell">
-                        {row.sig}
-                      </td>
-                      <td className="hidden px-3 py-3 text-[var(--text-xs)] whitespace-nowrap text-[var(--color-ink-muted)] tabular-nums sm:table-cell">
-                        {row.source}
-                      </td>
-                      <td className="py-3 pr-5 pl-3 text-right">
-                        {row.tone === 'verified' ? (
-                          <span className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] bg-[var(--color-teal-tint)] px-2 py-0.5 text-[var(--text-xs)] font-medium whitespace-nowrap text-[var(--color-teal-ink)]">
-                            <CheckCircle size={13} weight="fill" className="shrink-0" />
-                            <span>{row.status}</span>
-                          </span>
-                        ) : (
-                          <div className="inline-flex flex-col items-end gap-0.5">
-                            <span className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--color-coral-border)] bg-[var(--color-coral-tint)] px-2 py-0.5 text-[var(--text-xs)] font-semibold whitespace-nowrap text-[var(--color-coral)]">
-                              <WarningDiamond size={13} weight="fill" className="shrink-0" />
-                              <span>{row.status}</span>
-                            </span>
-                            {row.detail && (
-                              <span className="text-[0.6875rem] whitespace-nowrap text-[var(--color-ink-muted)]">
-                                {row.detail}
-                              </span>
-                            )}
-                          </div>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Quiet Clinical Principle Footer */}
-            <div className="border-t border-[var(--color-border)] bg-[var(--color-canvas)] px-5 py-3 text-[var(--text-xs)] text-[var(--color-ink-secondary)]">
-              Extracted diagnoses and medications remain held until reviewed and co-signed by an
-              authorized clinician.
-            </div>
-          </div>
-        </section>
-      </main>
+            <p className="mt-6 text-xs text-[var(--color-ink-muted)]">
+              Authorized clinical personnel only. All chart access is logged.
+            </p>
+          </section>
+        </main>
+      </div>
     </div>
   )
 }

@@ -32,16 +32,19 @@
   --color-ink-secondary: #3E5569;
   --color-ink-muted: #556B7D;
 
-  --color-teal: #0F766E;
-  --color-teal-hover: #115E59;
-  --color-teal-active: #134E4A;
-  --color-teal-tint: #E6F4F2;
-  --color-teal-ink: #0B4F4A;
+  --color-teal: #0891B2;
+  --color-teal-bright: #2DD4BF;
+  --color-teal-hover: #0E7490;
+  --color-teal-active: #155E75;
+  --color-teal-tint: #ECFEFF;
+  --color-teal-border: #A5F3FC;
+  --color-teal-ink: #0E7490;
 
-  --color-coral: #C2410C;
-  --color-coral-accent: #EA580C;
-  --color-coral-tint: #FFF3EB;
-  --color-coral-border: #FDBA8C;
+  --color-coral: #F97316;
+  --color-coral-hover: #EA580C;
+  --color-coral-ink: #C2410C;
+  --color-coral-tint: #FFF7ED;
+  --color-coral-border: #FDBA74;
 
   --color-danger: #B91C1C;
   --color-danger-tint: #FEF2F2;
@@ -50,13 +53,20 @@
   --color-border: #E4DFD5;
   --color-border-strong: #C9C1B4;
 
-  /* Fixed Operate Type Scale (1.15–1.2x steps, no fluid clamp) */
+  /* Deep Clinical Navy Brand Anchor (Sidebar Rail & Login Brand Stage) */
+  --color-rail: #0F2537;
+  --color-rail-hover: #17334A;
+  --color-rail-border: #1F405B;
+  --color-rail-ink: #F8FAFC;
+  --color-rail-muted: #9EB6C9;
+
+  /* Fixed Operate Type Scale (1.15–1.25x steps, no fluid clamp) */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.3125rem;
-  --text-2xl: 1.5625rem;
+  --text-2xl: 1.75rem;
 
   /* Radii & Depth */
   --radius-sm: 0.375rem;
@@ -93,7 +103,7 @@
   }
 
   ::selection {
-    background-color: #CCFBF1;
+    background-color: #CFFAFE;
     color: #102A3F;
   }
 
@@ -160,5 +170,80 @@
   transition:
     border-color var(--duration-normal) var(--ease-out-expo),
     box-shadow var(--duration-normal) var(--ease-out-expo),
-    background-color var(--duration-fast) var(--ease-out-expo);
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+
+@keyframes zenith-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zenith-peak-settle {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(1.02);
+  }
+  to {
+    opacity: 0.3;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes zenith-inspector-swap {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zenith-alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zenith-safety-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(249, 115, 22, 0);
+  }
+}
+
+.animate-rise {
+  animation: zenith-rise 320ms var(--ease-out-expo) both;
+}
+
+.animate-peak-settle {
+  animation: zenith-peak-settle 640ms var(--ease-out-expo) both;
+}
+
+.animate-inspector-swap {
+  animation: zenith-inspector-swap 220ms var(--ease-out-expo) both;
+}
+
+.animate-alert-in {
+  animation: zenith-alert-in 200ms var(--ease-out-expo) both;
+}
+
+.animate-safety-pulse {
+  animation: zenith-safety-pulse 2.8s ease-in-out infinite;
 }
