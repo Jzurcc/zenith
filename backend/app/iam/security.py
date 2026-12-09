@@ -1,13 +1,17 @@
 from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
+from typing import cast
 
 import jwt
 from fastapi import Cookie, Depends, HTTPException, Response, status
+from pwdlib import PasswordHash
 
 from app.config import settings
+from app.iam.models import User
 from app.iam.schemas import ROLE_SCOPES, AuthenticatedUser, PractitionerRole
 
 COOKIE_NAME = "zenith_access_token"
+_password_hasher = PasswordHash.recommended()
 
 DEMO_ACCOUNTS: dict[PractitionerRole, dict[str, str]] = {
     "PHYSICIAN": {
@@ -29,6 +33,26 @@ DEMO_ACCOUNTS: dict[PractitionerRole, dict[str, str]] = {
         "department": "Health Information & Compliance",
     },
 }
+
+
+def hash_password(password: str) -> str:
+    return _password_hasher.hash(password)
+
+
+def verify_password(password: str, password_hash: str) -> bool:
+    return _password_hasher.verify(password, password_hash)
+
+
+def user_to_authenticated(user: User) -> AuthenticatedUser:
+    role = cast(PractitionerRole, user.practitioner_role)
+    return AuthenticatedUser(
+        id=str(user.id),
+        email=user.email,
+        full_name=user.full_name,
+        practitioner_role=role,
+        department=user.department,
+        scopes=ROLE_SCOPES[role],
+    )
 
 
 def build_demo_user(role: PractitionerRole) -> AuthenticatedUser:
