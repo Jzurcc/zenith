@@ -8,14 +8,41 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      backend: ${{ steps.filter.outputs.backend }}
+      frontend: ${{ steps.filter.outputs.frontend }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Detect changed areas
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            backend:
+              - 'backend/**'
+              - '.github/workflows/ci.yml'
+            frontend:
+              - 'frontend/**'
+              - '.github/workflows/ci.yml'
+
   backend:
     name: backend
+    needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -25,10 +52,17 @@ jobs:
       DATABASE_URL: postgresql+asyncpg://zenith:zenith_dev@localhost:5432/zenith
       JWT_SECRET: ci-test-secret-not-for-production
     steps:
+      - name: Skip backend checks (no backend changes)
+        if: needs.changes.outputs.backend != 'true'
+        working-directory: .
+        run: echo "No backend changes detected — skipping backend checks."
+
       - name: Check out repository
+        if: needs.changes.outputs.backend == 'true'
         uses: actions/checkout@v4
 
       - name: Set up Python 3.12
+        if: needs.changes.outputs.backend == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -36,26 +70,37 @@ jobs:
           cache-dependency-path: backend/requirements.txt
 
       - name: Install dependencies
+        if: needs.changes.outputs.backend == 'true'
         run: pip install -r requirements.txt
 
       - name: Lint with Ruff
+        if: needs.changes.outputs.backend == 'true'
         run: ruff check .
 
       - name: Run unit tests
+        if: needs.changes.outputs.backend == 'true'
         run: pytest
 
   frontend:
     name: frontend
+    needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
       run:
         working-directory: frontend
     steps:
+      - name: Skip frontend checks (no frontend changes)
+        if: needs.changes.outputs.frontend != 'true'
+        working-directory: .
+        run: echo "No frontend changes detected — skipping frontend checks."
+
       - name: Check out repository
+        if: needs.changes.outputs.frontend == 'true'
         uses: actions/checkout@v4
 
       - name: Set up Node.js 22
+        if: needs.changes.outputs.frontend == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -63,16 +108,21 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
+        if: needs.changes.outputs.frontend == 'true'
         run: npm ci
 
       - name: Lint with ESLint
+        if: needs.changes.outputs.frontend == 'true'
         run: npm run lint
 
       - name: Type-check with TypeScript
+        if: needs.changes.outputs.frontend == 'true'
         run: npx tsc --noEmit
 
       - name: Build production bundle
+        if: needs.changes.outputs.frontend == 'true'
         run: npm run build
 
       - name: Run unit tests
+        if: needs.changes.outputs.frontend == 'true'
         run: npm test
