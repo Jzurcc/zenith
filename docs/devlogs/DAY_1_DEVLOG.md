@@ -4,7 +4,7 @@ Welcome to Zenith, and today I will start writing devlogs to better remember the
 
 Before I show you how I rebuilt the foundations of Zenith, allow me to introduce it first! Zenith is (or was) a mini-EHR AI-powered platform that won 2nd Place and Most Promising Prototype at the 2025 AI.Deas Hackathon held by DICT-CAR. After the hackathon and being out of ideas, our group continued developing it as the project for our Mobile Development course.
 
-Zenith's "grand" ambition is to eliminate lengthy hospital procedures involving paperwork, digitalize paper-based records, and provide a privacy-first analytics dashboard and AI assistant to healthcare providers. It has the features of a typical electronic health record (EHR) system, plus the convenience of QR scanning for easy patient identification and record retrieval (and possibly pharmaceutical integration), and an AI-powered OCR scanner for document digitalization. Pretty big task for college students, huh?
+Zenith's "grand" ambition is to eliminate lengthy hospital procedures involving paperwork, digitalize paper-based records, and provide a privacy-first analytics dashboard and AI assistant to healthcare providers. It has the features of a typical electronic health record (EHR) system, plus the convenience of QR scanning for easy patient identification and record retrieval (and possibly pharmaceutical integration), and an OCR scanner for document digitalization. Pretty big dream for college students, huh?
 
 ![Zenith at the 2025 AI.Deas Hackathon](assets/devlog1/aideas.jpg)
 
