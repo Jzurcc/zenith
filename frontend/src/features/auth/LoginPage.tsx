@@ -13,25 +13,25 @@ const BETA_TEST_ACCOUNTS: {
   email: string
   summary: string
 }[] = [
-  {
-    role: 'PHYSICIAN',
-    label: 'Demo Physician',
-    email: 'elena.vance@zenith.health',
-    summary: 'Dr. Elena Vance, MD — Attending Physician',
-  },
-  {
-    role: 'NURSE',
-    label: 'Demo Nurse',
-    email: 'maya.santos@zenith.health',
-    summary: 'Maya Santos, RN — Triage & Intake',
-  },
-  {
-    role: 'ADMIN',
-    label: 'Demo Admin',
-    email: 'marcus.chen@zenith.health',
-    summary: 'Marcus Chen — Health Information Compliance',
-  },
-]
+    {
+      role: 'PHYSICIAN',
+      label: 'Demo Physician',
+      email: 'elena.vance@zenith.health',
+      summary: 'Dr. Elena Vance, MD — Attending Physician',
+    },
+    {
+      role: 'NURSE',
+      label: 'Demo Nurse',
+      email: 'maya.santos@zenith.health',
+      summary: 'Maya Santos, RN — Triage & Intake',
+    },
+    {
+      role: 'ADMIN',
+      label: 'Demo Admin',
+      email: 'marcus.chen@zenith.health',
+      summary: 'Marcus Chen — Health Information Compliance',
+    },
+  ]
 
 const CLINICAL_WORKFLOW_STEPS = [
   {
@@ -130,7 +130,7 @@ export const LoginPage = () => {
             Every incoming chart, safety-checked before sign-off.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[var(--color-rail-muted)]">
-            A calm clinical workbench built for physicians, triage nurses, and compliance teams
+            The peak of healthcare. Built for physicians, triage nurses, and compliance teams
             verifying patient records in real time.
           </p>
 
@@ -143,9 +143,8 @@ export const LoginPage = () => {
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute top-1.5 left-0 h-[11px] w-[11px] rounded-full ring-4 ring-[var(--color-rail)] ${step.dotClass} ${
-                    index === 1 ? 'animate-safety-pulse' : ''
-                  }`}
+                  className={`absolute top-1.5 left-0 h-[11px] w-[11px] rounded-full ring-4 ring-[var(--color-rail)] ${step.dotClass} ${index === 1 ? 'animate-safety-pulse' : ''
+                    }`}
                 />
                 <div className="text-sm font-semibold text-white">{step.title}</div>
                 <p className="mt-1 text-xs leading-relaxed text-[var(--color-rail-muted)]">
@@ -158,8 +157,8 @@ export const LoginPage = () => {
 
         {/* Quiet Brand Footer */}
         <div className="relative z-10 flex items-center justify-between border-t border-[var(--color-rail-border)] pt-5 text-xs text-[var(--color-rail-muted)]">
-          <span>Zenith Clinical Workspace</span>
-          <span>Medication Safety &amp; Chart Review</span>
+          <span>© 2026 Zenith Inc.</span>
+          <span>All rights reserved.</span>
         </div>
       </aside>
 
